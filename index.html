@@ -1,19 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Academic website of Kanishka Goyal, Ph.D. candidate in Applied Mathematics at Iowa State University.">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Academic website of Kanishka Goyal,
+          Ph.D. Candidate in Applied Mathematics
+          at Iowa State University.">
+
     <title>Kanishka Goyal | Applied Mathematics</title>
 
     <style>
+
         :root {
             --navy: #17304a;
             --background: #faf9f6;
             --text: #374151;
             --muted: #64748b;
             --accent: #eaf0f5;
+            --border: #d7dce2;
+            --white: #ffffff;
         }
 
         * {
@@ -26,155 +37,391 @@
 
         body {
             margin: 0;
-            font-family: Georgia, 'Times New Roman', serif;
             background: var(--background);
             color: var(--text);
-            line-height: 1.8;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            line-height: 1.75;
         }
+
+        /* NAVIGATION */
 
         header {
             background: var(--navy);
             color: white;
-            padding: 20px 6%;
+            padding: 18px 5%;
         }
 
         nav {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 18px;
         }
 
         .brand {
             font-size: 23px;
             font-weight: bold;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
-
-        nav a {
             color: white;
             text-decoration: none;
-            font-size: 16px;
         }
 
-        nav a:hover {
+        .navlinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .navlinks a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .navlinks a:hover {
             text-decoration: underline;
         }
+
+        /* MAIN CONTENT */
 
         main {
             max-width: 1050px;
             margin: auto;
-            padding: 50px 30px;
+            padding: 35px 30px;
         }
+
+        /* PROFILE SECTION */
 
         .hero {
             display: flex;
             align-items: center;
-            gap: 45px;
-            padding: 25px 0 45px;
+            gap: 40px;
+            padding: 15px 0 35px;
         }
 
-        .profile-photo {
+        .photo {
             width: 210px;
             height: 260px;
             object-fit: cover;
+            object-position: center;
             border-radius: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         }
 
         h1 {
-            font-size: clamp(36px, 6vw, 48px);
+            font-size: clamp(34px, 5vw, 46px);
             color: var(--navy);
-            margin: 0;
-            line-height: 1.3;
+            margin: 0 0 10px;
+            line-height: 1.2;
         }
 
         .position {
-            font-size: 22px;
-            margin: 12px 0 0;
+            font-size: 21px;
+            margin: 0 0 5px;
+            color: var(--text);
         }
 
         .affiliation {
-            font-size: 19px;
+            font-size: 17px;
             color: var(--muted);
             margin: 0;
+            line-height: 1.5;
         }
 
+        .tagline {
+            color: var(--muted);
+            font-size: 15px;
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        /* PROFESSIONAL LINKS */
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .links a {
+            display: inline-block;
+            text-decoration: none;
+            border: 1px solid #aebdca;
+            color: var(--navy);
+            background: white;
+            border-radius: 5px;
+            padding: 7px 13px;
+            font-size: 14px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .links a.primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        .links a:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* SECTION FORMATTING */
+
         section {
-            padding: 30px 0;
-            border-top: 1px solid #d7dce2;
+            padding: 27px 0;
+            border-top: 1px solid var(--border);
             scroll-margin-top: 20px;
         }
 
         h2 {
             color: var(--navy);
-            font-size: 28px;
-            margin-top: 0;
+            font-size: 27px;
+            margin: 0 0 16px;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--navy);
+            font-size: 19px;
+            margin: 20px 0 10px;
+            line-height: 1.4;
         }
 
         p {
-            font-size: 18px;
+            margin: 10px 0;
         }
 
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+        a {
+            color: #245784;
+            text-underline-offset: 3px;
         }
 
-        .research-card {
-            background: var(--accent);
-            padding: 22px;
-            border-radius: 6px;
+        a:hover {
             color: var(--navy);
-            font-size: 18px;
         }
+
+        a:focus-visible {
+            outline: 2px solid #527ca1;
+            outline-offset: 4px;
+        }
+
+        /* RESEARCH CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 23px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.035);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* RECENT NEWS */
+
+        .news {
+            display: grid;
+            grid-template-columns: 115px minmax(0, 1fr);
+            column-gap: 20px;
+            row-gap: 15px;
+        }
+
+        .date {
+            font-size: 15px;
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        /* PUBLICATIONS AND LISTS */
+
+        ol, ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 13px;
+        }
+
+        .publication-list li {
+            padding-left: 5px;
+            margin-bottom: 18px;
+        }
+
+        .paper-link {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--navy);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 13px;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .paper-link:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* AWARDS */
+
+        .award {
+            background: white;
+            border-left: 3px solid var(--navy);
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .award strong {
+            color: var(--navy);
+        }
+
+        .award-year {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* FOOTER */
 
         footer {
             background: var(--navy);
-            color: white;
+            color: #e4eaf0;
             text-align: center;
-            padding: 22px;
+            padding: 24px 20px;
             font-size: 14px;
         }
 
-        @media (max-width: 650px) {
-            .hero {
+        footer a {
+            color: white;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 16px 20px;
+            }
+
+            nav {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 20px;
+            }
+
+            .navlinks {
+                gap: 12px 16px;
+            }
+
+            .navlinks a {
+                font-size: 14px;
             }
 
             main {
                 padding: 25px 20px;
             }
 
-            .research-grid {
+            .hero {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 22px;
+            }
+
+            .photo {
+                width: 180px;
+                height: 225px;
+            }
+
+            .position {
+                font-size: 19px;
+            }
+
+            .links {
+                justify-content: center;
+            }
+
+            .grid {
                 grid-template-columns: 1fr;
             }
 
-            .nav-links {
-                gap: 14px;
+            .news {
+                grid-template-columns: 90px minmax(0, 1fr);
+                gap: 15px;
             }
+
+            h2 {
+                font-size: 24px;
+            }
+
         }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .card, .links a {
+                transition: none;
+            }
+
+        }
+
     </style>
+
 </head>
 
 
 <body>
 
+
+<!-- ================= NAVIGATION ================= -->
+
 <header>
+
     <nav aria-label="Main navigation">
-        <a class="brand" href="#home">Kanishka Goyal</a>
+
+        <a class="brand" href="#home">
+            Kanishka Goyal
+        </a>
 
         <div class="navlinks">
+
             <a href="#home">Home</a>
             <a href="#research">Research</a>
             <a href="#publications">Publications</a>
@@ -183,491 +430,657 @@
             <a href="#awards">Awards &amp; Service</a>
             <a href="#cv">CV</a>
             <a href="#contact">Contact</a>
+
         </div>
+
     </nav>
+
 </header>
+
 
 <main>
 
-    <!-- ================= HOME ================= -->
 
-    <div class="hero" id="home">
+<!-- ================= HOME ================= -->
 
-        <img class="photo"
-             src="Professional photo.jpg"
-             alt="Portrait of Kanishka Goyal">
+<div class="hero" id="home">
 
-        <div>
-            <h1>Kanishka Goyal</h1>
+    <img class="photo"
+         src="Professional%20photo.jpg"
+         alt="Portrait of Kanishka Goyal">
 
-            <p class="position">
-                Ph.D. Candidate in Applied Mathematics
-            </p>
+    <div>
 
-            <p class="affiliation">
-                Department of Mathematics<br>
-                Iowa State University
-            </p>
+        <h1>Kanishka Goyal</h1>
 
-            <p class="tagline">
-                Nonlinear Dynamics · Bifurcation Theory ·
-                Mathematical Biology
-            </p>
+        <p class="position">
+            Ph.D. Candidate in Applied Mathematics
+        </p>
 
-            <div class="links">
+        <p class="affiliation">
+            Department of Mathematics<br>
+            Iowa State University
+        </p>
 
-                <a class="primary" href="#cv">
-                    CV
-                </a>
+        <p class="tagline">
+            Nonlinear Dynamical Systems ·
+            Bifurcation Theory · Mathematical Biology
+        </p>
 
-                <a href="https://scholar.google.com/citations?user=KZ_u9HQAAAAJ&amp;hl=en">
-                    Google Scholar
-                </a>
+        <div class="links">
 
-                <a href="https://www.linkedin.com/in/kanishka-goyal-771800190/">
-                    LinkedIn
-                </a>
+            <a class="primary" href="#cv">
+                CV
+            </a>
 
-                <a href="https://orcid.org/0009-0006-5913-5980">
-                    ORCID
-                </a>
+            <a href="https://scholar.google.com/citations?user=KZ_u9HQAAAAJ&amp;hl=en"
+               target="_blank" rel="noopener noreferrer">
+                Google Scholar
+            </a>
 
-                <a href="mailto:kgoyal@iastate.edu">
-                    Email
-                </a>
+            <a href="https://www.linkedin.com/in/kanishka-goyal-771800190/"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn
+            </a>
 
-            </div>
+            <a href="https://orcid.org/0009-0006-5913-5980"
+               target="_blank" rel="noopener noreferrer">
+                ORCID
+            </a>
+
+            <a href="mailto:kgoyal@iastate.edu">
+                Email
+            </a>
+
         </div>
 
     </div>
 
-
-    <!-- ================= ABOUT ME ================= -->
-
-    <section id="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am a Ph.D. candidate in Applied Mathematics
-            at Iowa State University, working under the
-            supervision of Dr. Rana D. Parshad. My research
-            focuses on nonlinear dynamical systems and their
-            applications to mathematical biology and ecology.
-        </p>
-
-        <p>
-            I use bifurcation theory, normal form analysis,
-            and numerical continuation to investigate how
-            biologically meaningful parameters organize
-            complex dynamics in ecological systems, with
-            applications to biological control and sustainable
-            pest management. I am also committed to mathematics
-            education, student mentorship, and academic service.
-        </p>
-
-    </section>
+</div>
 
 
-    <!-- ================= RESEARCH ================= -->
+<!-- ================= ABOUT ME ================= -->
 
-    <section id="research">
+<section id="about">
 
-        <h2>Research Highlights</h2>
+    <h2>About Me</h2>
 
-        <div class="grid">
+    <p>
+        Welcome to my academic website! I am a Ph.D.
+        candidate in Applied Mathematics at Iowa State
+        University, working under the supervision of
+        Dr. Rana D. Parshad.
+    </p>
 
-            <article class="card">
+    <p>
+        My research focuses on nonlinear dynamical
+        systems and their applications to mathematical
+        biology and ecology. I use bifurcation theory,
+        normal form analysis, and numerical continuation
+        to investigate how biologically meaningful
+        parameters give rise to complex dynamical
+        behavior in ecological systems, with applications
+        to biological control and sustainable pest
+        management.
+    </p>
 
-                <h3>
-                    Nonlinear Dynamics &amp; Bifurcation Theory
-                </h3>
+    <p>
+        Beyond research, I am passionate about mathematics
+        education, student mentorship, and academic service.
+    </p>
 
-                <p>
-                    Higher-codimension bifurcations, normal
-                    forms, stability, and complex dynamical
-                    behavior in nonlinear systems.
-                </p>
-
-            </article>
-
-            <article class="card">
-
-                <h3>
-                    Mathematical Biology &amp; Ecology
-                </h3>
-
-                <p>
-                    Predator–prey interactions, additional
-                    food supplementation, intraspecific
-                    competition, Allee effects, and
-                    biological control.
-                </p>
-
-            </article>
-
-        </div>
-
-        <p style="margin-top:18px">
-            My research includes work on a USDA-funded
-            project involving mathematical modeling and
-            analysis of ecological systems.
-        </p>
-
-    </section>
+</section>
 
 
-    <!-- ================= RECENT NEWS ================= -->
+<!-- ================= RESEARCH ================= -->
 
-    <section id="news">
+<section id="research">
 
-        <h2>Recent News</h2>
+    <h2>Research Highlights</h2>
 
-        <div class="news">
+    <div class="grid">
 
-            <span class="date">2026–2027</span>
-            <span>
-                Received the Miller Family Research Excellence
-                Award and the Miller Family Excellence in
-                Service and Leadership Award.
-            </span>
+        <article class="card">
 
-            <span class="date">Oct 2026</span>
-            <span>
-                Presented research on sublinear predator
-                competition and finite-time extinction at
-                the Iowa State Math-Bio Seminar.
-            </span>
+            <!-- Research figure will be added here -->
 
-            <span class="date">Aug 2026</span>
-            <span>
-                Presented at the 14th Americas Conference
-                on Differential Equations and Nonlinear
-                Analysis, London, Canada.
-            </span>
+            <h3>
+                Nonlinear Dynamics &amp; Bifurcation Theory
+            </h3>
 
-            <span class="date">Jul 2026</span>
-            <span>
-                Invited talk at the SIAM Conference on
-                Life Sciences, Cleveland, Ohio.
-            </span>
+            <p>
+                Higher-codimension bifurcations, normal
+                form theory, stability analysis, and
+                the emergence of complex dynamical
+                behavior in nonlinear systems.
+            </p>
 
-        </div>
+        </article>
 
-    </section>
+        <article class="card">
+
+            <!-- Research figure will be added here -->
+
+            <h3>
+                Mathematical Biology &amp; Ecology
+            </h3>
+
+            <p>
+                Predator–prey interactions, additional
+                food supplementation, nonlinear competition,
+                Allee effects, and mathematical approaches
+                to biological control.
+            </p>
+
+        </article>
+
+    </div>
+
+    <p style="margin-top:20px;">
+        My research includes work on a USDA-funded
+        project involving mathematical modeling and
+        analysis of ecological systems, with applications
+        to sustainable pest management.
+    </p>
+
+</section>
 
 
-    <!-- ================= PUBLICATIONS ================= -->
+<!-- ================= RECENT NEWS ================= -->
 
-    <section id="publications">
+<section id="news">
 
-        <h2>Publications</h2>
+    <h2>Recent News</h2>
 
-        <h3>Published</h3>
+    <div class="news">
 
-        <ol>
+        <span class="date">2026–2027</span>
 
-            <li>
-                Urvashi Verma,
-                <strong>Kanishka Goyal</strong>,
-                Chanaka Kottegoda, Rana D. Parshad.
-                An additional food driven biological control
-                patch model, incorporating generalized
-                competition.
-                <em>Nonlinear Science</em>
-                (2026), 100114.
-                <a href="https://doi.org/10.1016/j.nls.2026.100114">
-                    DOI
-                </a>
-            </li>
+        <span>
+            Received the Miller Family Research Excellence
+            Award and the Miller Family Excellence in
+            Service and Leadership Award.
+        </span>
 
-            <li>
-                Arvind K. Misra,
-                <strong>Kanishka Goyal</strong>,
-                Jyoti Maurya.
-                Impact of social media advertisements on
-                the dynamics of online shopping:
-                a modeling study.
-                <em>Differential Equations and Dynamical Systems</em>
-                31 (2023), 651–671.
-                <a href="https://doi.org/10.1007/s12591-022-00598-8">
-                    DOI
-                </a>
-            </li>
+        <span class="date">Oct 2026</span>
 
-            <li>
-                Jyoti Maurya,
-                <strong>Kanishka Goyal</strong>,
-                Arvind K. Misra.
-                Modeling the impact of social media on the
-                adoption of a new product by customers.
-                <em>MethodsX</em> 9 (2022), 101932.
-                <a href="https://doi.org/10.1016/j.mex.2022.101932">
-                    DOI
-                </a>
-            </li>
+        <span>
+            Presented research on sublinear predator
+            competition and finite-time extinction at
+            the Iowa State University Math-Bio Seminar.
+        </span>
 
-        </ol>
+        <span class="date">Aug 2026</span>
 
-        <h3>Under Review</h3>
+        <span>
+            Presented research at the 14th Americas
+            Conference on Differential Equations and
+            Nonlinear Analysis, London, Canada.
+        </span>
 
-        <ol>
+        <span class="date">Jul 2026</span>
 
-            <li>
-                <strong>Kanishka Goyal</strong>,
-                Chanaka Kottegoda, Urvashi Verma,
-                Rana D. Parshad.
-                Additional food enhances the bifurcation
-                structure of predator competition models.
-                <a href="https://arxiv.org/abs/2607.18613">
-                    arXiv
-                </a>
-            </li>
+        <span>
+            Delivered an invited talk at the SIAM
+            Conference on Life Sciences (LS26),
+            Cleveland, Ohio.
+        </span>
 
-            <li>
-                Berit Borgnes, Joe Durben, Erin Ellefsen,
-                <strong>Kanishka Goyal</strong>,
-                Rana D. Parshad.
-                Two species competition with a
-                “very fast” disperser.
-            </li>
+    </div>
 
-            <li>
-                <strong>Kanishka Goyal</strong>,
-                Chanaka Kottegoda, Rana D. Parshad.
-                A novel “minimal” model for additional
-                food mediated biological control.
-                <a href="https://arxiv.org/abs/2611.35241">
-                    arXiv
-                </a>
-            </li>
+</section>
 
-        </ol>
 
-        <h3>Additional Preprint</h3>
+<!-- ================= PUBLICATIONS ================= -->
 
-        <p>
+<section id="publications">
+
+    <h2>Publications</h2>
+
+    <h3>Published Articles</h3>
+
+    <ol class="publication-list">
+
+        <li>
+            Urvashi Verma,
+            <strong>Kanishka Goyal</strong>,
+            Chanaka Kottegoda, Rana D. Parshad.
+            An additional food driven biological control
+            patch model, incorporating generalized
+            competition.
+            <em>Nonlinear Science</em> (2026), 100114.
+
+            <a class="paper-link"
+               href="https://doi.org/10.1016/j.nls.2026.100114"
+               target="_blank" rel="noopener noreferrer">
+                DOI
+            </a>
+        </li>
+
+        <li>
+            Arvind K. Misra,
+            <strong>Kanishka Goyal</strong>,
+            Jyoti Maurya.
+            Impact of social media advertisements on the
+            dynamics of online shopping: a modeling study.
+            <em>Differential Equations and Dynamical Systems</em>,
+            31 (2023), 651–671.
+
+            <a class="paper-link"
+               href="https://doi.org/10.1007/s12591-022-00598-8"
+               target="_blank" rel="noopener noreferrer">
+                DOI
+            </a>
+        </li>
+
+        <li>
+            Jyoti Maurya,
+            <strong>Kanishka Goyal</strong>,
+            Arvind K. Misra.
+            Modeling the impact of social media on the
+            adoption of a new product by customers.
+            <em>MethodsX</em>, 9 (2022), 101932.
+
+            <a class="paper-link"
+               href="https://doi.org/10.1016/j.mex.2022.101932"
+               target="_blank" rel="noopener noreferrer">
+                DOI
+            </a>
+        </li>
+
+    </ol>
+
+
+    <h3>Manuscripts Under Review</h3>
+
+    <ol class="publication-list">
+
+        <li>
+            <strong>Kanishka Goyal</strong>,
+            Chanaka Kottegoda, Urvashi Verma,
+            Rana D. Parshad.
+            Additional food enhances the bifurcation
+            structure of predator competition models.
+
+            <a class="paper-link"
+               href="https://arxiv.org/abs/2607.18613"
+               target="_blank" rel="noopener noreferrer">
+                arXiv
+            </a>
+        </li>
+
+        <li>
+            Berit Borgnes, Joe Durben, Erin Ellefsen,
+            <strong>Kanishka Goyal</strong>,
+            Rana D. Parshad.
+            Two species competition with a
+            “very fast” disperser.
+        </li>
+
+        <li>
+            <strong>Kanishka Goyal</strong>,
+            Chanaka Kottegoda, Rana D. Parshad.
+            A novel “minimal” model for additional
+            food mediated biological control.
+
+            <a class="paper-link"
+               href="https://arxiv.org/abs/2611.35241"
+               target="_blank" rel="noopener noreferrer">
+                arXiv
+            </a>
+        </li>
+
+    </ol>
+
+
+    <h3>Additional Preprint</h3>
+
+    <ol class="publication-list">
+
+        <li>
             Urvashi Verma,
             <strong>Kanishka Goyal</strong>,
             Saptarshi Biswas, James I. Lathrop,
             Rana D. Parshad.
             An investigation of additional food models
             with generalised functional response.
-            <a href="https://arxiv.org/abs/2606.26340">
+
+            <a class="paper-link"
+               href="https://arxiv.org/abs/2606.26340"
+               target="_blank" rel="noopener noreferrer">
                 arXiv
             </a>
-        </p>
+        </li>
 
-    </section>
+    </ol>
 
-
-    <!-- ================= TEACHING ================= -->
-
-    <section id="teaching">
-
-        <h2>Teaching</h2>
-
-        <p>
-            My teaching emphasizes mathematical understanding,
-            clear reasoning, active learning, and independent
-            problem-solving.
-        </p>
-
-        <h3>Stand-alone instruction</h3>
-
-        <ul>
-            <li>
-                MATH 2070: Linear Algebra — Spring 2026
-            </li>
-
-            <li>
-                MATH 1510: Calculus for Business and
-                Social Sciences — Summer 2024
-            </li>
-        </ul>
-
-        <h3>Recitation instruction</h3>
-
-        <ul>
-            <li>
-                MATH 2670: Elementary Differential Equations
-                and Laplace Transforms — Spring 2025
-            </li>
-
-            <li>
-                MATH 1510: Calculus for Business and
-                Social Sciences — Fall 2024
-            </li>
-
-            <li>
-                MATH 1400: College Algebra — Fall 2023
-            </li>
-
-            <li>
-                MATH 1660: Calculus II — Spring 2023
-            </li>
-
-            <li>
-                MATH 1650: Calculus I — Fall 2022
-            </li>
-        </ul>
-
-        <h3>Additional teaching roles</h3>
-
-        <ul>
-            <li>
-                MATH 5190: Methods of Applied Mathematics I —
-                Grading and qualifying exam preparation,
-                Fall 2025 and Fall 2026
-            </li>
-
-            <li>
-                MATH 1500/MATH 1510 — Help Room,
-                Spring 2024
-            </li>
-        </ul>
-
-    </section>
+</section>
 
 
-    <!-- ================= TALKS ================= -->
+<!-- ================= TEACHING ================= -->
 
-    <section id="talks">
+<section id="teaching">
 
-        <h2>Selected Talks</h2>
+    <h2>Teaching</h2>
 
-        <ul>
+    <p>
+        My teaching philosophy emphasizes mathematical
+        understanding, clear reasoning, active learning,
+        and independent problem-solving. I strive to
+        create an engaging and inclusive learning
+        environment in which students develop confidence
+        in mathematics.
+    </p>
 
-            <li>
-                July 2026 — Bifurcations in Prey-Predator
-                Systems with Additional Food.
-                Invited talk, SIAM Conference on Life
-                Sciences, Cleveland.
-            </li>
+    <h3>Stand-Alone Instructor</h3>
 
-            <li>
-                August 2026 — Bifurcations in Biological
-                Control. 14th Americas Conference on
-                Differential Equations and Nonlinear
-                Analysis, London, Canada.
-            </li>
+    <ul>
 
-            <li>
-                October 2026 — Sublinear predator competition
-                drives finite-time extinction and complex
-                dynamics in additional food models.
-                Math-Bio Seminar, Iowa State University.
-            </li>
+        <li>
+            <strong>MATH 2070:</strong> Linear Algebra
+            — Spring 2026
+        </li>
 
-            <li>
-                October 2025 — Higher Codimension
-                Bogdanov-Takens Bifurcation in Predator-Prey
-                Systems with Additional Food Supplementation
-                and Predator Competition.
-                Invited talk, SIAM Central States Section
-                Annual Meeting.
-            </li>
+        <li>
+            <strong>MATH 1510:</strong> Calculus for
+            Business and Social Sciences — Summer 2024
+        </li>
 
-            <li>
-                October 2025 — Complex Bifurcation Structures
-                in a Predator-Prey Bio-control System with
-                Additional Food and Generalized Predator
-                Competition.
-                Invited talk, AMS Fall Central Sectional Meeting.
-            </li>
+    </ul>
 
-        </ul>
+    <h3>Recitation Instructor</h3>
 
-    </section>
+    <ul>
 
+        <li>
+            <strong>MATH 2670:</strong> Elementary
+            Differential Equations and Laplace Transforms
+            — Spring 2025
+        </li>
 
-    <!-- ================= AWARDS AND SERVICE ================= -->
+        <li>
+            <strong>MATH 1510:</strong> Calculus for
+            Business and Social Sciences — Fall 2024
+        </li>
 
-    <section id="awards">
+        <li>
+            <strong>MATH 1400:</strong> College Algebra
+            — Fall 2023
+        </li>
 
-        <h2>Awards &amp; Service</h2>
+        <li>
+            <strong>MATH 1660:</strong> Calculus II
+            — Spring 2023
+        </li>
 
-        <h3>Honors and awards</h3>
+        <li>
+            <strong>MATH 1650:</strong> Calculus I
+            — Fall 2022
+        </li>
 
-        <ul>
+    </ul>
 
-            <li>
-                2026–2027 — Miller Family Research
-                Excellence Award
-            </li>
+    <h3>Additional Teaching Roles</h3>
 
-            <li>
-                2026–2027 — Miller Family Excellence
-                in Service and Leadership Award
-            </li>
+    <ul>
 
-            <li>
-                2025–2026 — Peters–Johnston
-                Excellence Award
-            </li>
+        <li>
+            <strong>MATH 5190:</strong> Methods of Applied
+            Mathematics I — Grading and qualifying exam
+            preparation, Fall 2025 and Fall 2026
+        </li>
 
-            <li>
-                2025–2026 — Miller Family Teaching
-                Excellence Award
-            </li>
+        <li>
+            <strong>MATH 1500/MATH 1510:</strong>
+            Help Room Instructor — Spring 2024
+        </li>
 
-            <li>
-                2024–2025 — ISU Teaching Excellence Award
-            </li>
+    </ul>
 
-        </ul>
-
-        <h3>Academic service</h3>
-
-        <p>
-            SIAM Student Chapter, Iowa State University —
-            President (2025–2026), Vice-President (2023–2025).
-            Organized seminars, invited talks, professional
-            development activities, and conference travel.
-        </p>
-
-    </section>
+</section>
 
 
-    <!-- ================= CV ================= -->
+<!-- ================= TALKS ================= -->
 
-    <section id="cv">
+<section id="talks">
 
-        <h2>Curriculum Vitae</h2>
+    <h2>Selected Talks</h2>
 
-        <p>
-            A public copy of my CV will be available here shortly.
-        </p>
+    <h3>2026</h3>
 
-        <!-- After uploading CV.pdf, replace the paragraph
-             above with:
+    <ul>
 
-        <p>
-            <a href="CV.pdf">Download CV (PDF)</a>
-        </p>
+        <li>
+            <strong>October 2026:</strong>
+            Sublinear predator competition drives
+            finite-time extinction and complex dynamics
+            in additional food models.
+            Math-Bio Seminar, Iowa State University.
+        </li>
 
-        -->
+        <li>
+            <strong>August 2026:</strong>
+            Bifurcations in Biological Control.
+            14th Americas Conference on Differential
+            Equations and Nonlinear Analysis,
+            London, Canada.
+        </li>
 
-    </section>
+        <li>
+            <strong>July 2026:</strong>
+            Bifurcations in Prey-Predator Systems
+            with Additional Food.
+            Invited talk, SIAM Conference on Life
+            Sciences, Cleveland, Ohio.
+        </li>
+
+        <li>
+            <strong>May 2026:</strong>
+            Bifurcations in Prey-Predator Systems
+            with Additional Food.
+            Graduate Student Symposium,
+            Iowa State University.
+        </li>
+
+    </ul>
+
+    <h3>2025</h3>
+
+    <ul>
+
+        <li>
+            <strong>October 2025:</strong>
+            Higher Codimension Bogdanov-Takens
+            Bifurcation in Predator-Prey Systems with
+            Additional Food Supplementation and
+            Predator Competition.
+            Invited talk, SIAM Central States Section
+            Annual Meeting, University of Arkansas.
+        </li>
+
+        <li>
+            <strong>October 2025:</strong>
+            Complex Bifurcation Structures in a
+            Predator-Prey Bio-control System with
+            Additional Food and Generalized Predator
+            Competition.
+            Invited talk, AMS Fall Central Sectional
+            Meeting, St. Louis, Missouri.
+        </li>
+
+    </ul>
+
+</section>
 
 
-    <!-- ================= CONTACT ================= -->
+<!-- ================= AWARDS ================= -->
 
-    <section id="contact">
+<section id="awards">
 
-        <h2>Contact</h2>
+    <h2>Awards &amp; Academic Service</h2>
 
-        <p>
-            Department of Mathematics<br>
-            Iowa State University<br>
-            Ames, Iowa, USA<br>
+    <h3>Honors and Awards</h3>
 
-            <a href="mailto:kgoyal@iastate.edu">
-                kgoyal@iastate.edu
-            </a>
-        </p>
+    <div class="award">
 
-    </section>
+        <div class="award-year">2026–2027</div>
+
+        <strong>Miller Family Research Excellence Award</strong>
+
+        <div>Iowa State University</div>
+
+    </div>
+
+    <div class="award">
+
+        <div class="award-year">2026–2027</div>
+
+        <strong>
+            Miller Family Excellence in Service
+            and Leadership Award
+        </strong>
+
+        <div>Iowa State University</div>
+
+    </div>
+
+    <div class="award">
+
+        <div class="award-year">2025–2026</div>
+
+        <strong>Peters–Johnston Excellence Award</strong>
+
+        <div>Iowa State University</div>
+
+    </div>
+
+    <div class="award">
+
+        <div class="award-year">2025–2026</div>
+
+        <strong>Miller Family Teaching Excellence Award</strong>
+
+        <div>Iowa State University</div>
+
+    </div>
+
+    <div class="award">
+
+        <div class="award-year">2024–2025</div>
+
+        <strong>ISU Teaching Excellence Award</strong>
+
+        <div>Iowa State University</div>
+
+    </div>
+
+
+    <h3>Academic Leadership and Service</h3>
+
+    <div class="grid">
+
+        <article class="card">
+
+            <h3>President</h3>
+
+            <p>
+                SIAM Student Chapter<br>
+                Iowa State University<br>
+                2025–2026
+            </p>
+
+        </article>
+
+        <article class="card">
+
+            <h3>Vice-President</h3>
+
+            <p>
+                SIAM Student Chapter<br>
+                Iowa State University<br>
+                2023–2025
+            </p>
+
+        </article>
+
+    </div>
+
+    <p style="margin-top:18px;">
+        Organized academic seminars, invited talks,
+        professional development activities, student
+        outreach initiatives, and conference travel.
+    </p>
+
+</section>
+
+
+<!-- ================= CV ================= -->
+
+<section id="cv">
+
+    <h2>Curriculum Vitae</h2>
+
+    <p>
+        A public copy of my academic CV will be
+        available here shortly.
+    </p>
+
+    <!--
+    After uploading CV.pdf, replace the paragraph
+    above with the following:
+
+    <div class="links">
+        <a class="primary" href="CV.pdf"
+           target="_blank" rel="noopener noreferrer">
+            Download CV (PDF)
+        </a>
+    </div>
+    -->
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+    <h2>Contact</h2>
+
+    <p>
+        Department of Mathematics<br>
+        Iowa State University<br>
+        Ames, Iowa, USA
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+
+        <a href="mailto:kgoyal@iastate.edu">
+            kgoyal@iastate.edu
+        </a>
+    </p>
+
+    <div class="links">
+
+        <a href="https://scholar.google.com/citations?user=KZ_u9HQAAAAJ&amp;hl=en"
+           target="_blank" rel="noopener noreferrer">
+            Google Scholar
+        </a>
+
+        <a href="https://www.linkedin.com/in/kanishka-goyal-771800190/"
+           target="_blank" rel="noopener noreferrer">
+            LinkedIn
+        </a>
+
+        <a href="https://orcid.org/0009-0006-5913-5980"
+           target="_blank" rel="noopener noreferrer">
+            ORCID
+        </a>
+
+    </div>
+
+</section>
+
 
 </main>
 
@@ -675,8 +1088,15 @@
 <!-- ================= FOOTER ================= -->
 
 <footer>
+
     &copy; 2026 Kanishka Goyal
+
+    <br>
+
+    Department of Mathematics | Iowa State University
+
 </footer>
+
 
 </body>
 
