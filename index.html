@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academic website of Kanishka Goyal, Ph.D. candidate in Applied Mathematics at Iowa State University.">
+    <title>Kanishka Goyal | Applied Mathematics</title>
+
+    <style>
+        :root {
+            --navy: #17304a;
+            --background: #faf9f6;
+            --text: #374151;
+            --muted: #64748b;
+            --accent: #eaf0f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 20px 6%;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 50px 30px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            padding: 25px 0 45px;
+        }
+
+        .profile-photo {
+            width: 210px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 48px);
+            color: var(--navy);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .position {
+            font-size: 22px;
+            margin: 12px 0 0;
+        }
+
+        .affiliation {
+            font-size: 19px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        section {
+            padding: 30px 0;
+            border-top: 1px solid #d7dce2;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            color: var(--navy);
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .research-card {
+            background: var(--accent);
+            padding: 22px;
+            border-radius: 6px;
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            main {
+                padding: 25px 20px;
+            }
+
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="brand">Kanishka Goyal</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#research">Research</a>
+            <a href="#publications">Publications</a>
+            <a href="#teaching">Teaching</a>
+            <a href="#awards">Awards</a>
+            <a href="#cv">CV</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <div class="hero" id="home">
+
+        <!-- We will add your professional photograph here. -->
+
+        <div>
+            <h1>Kanishka Goyal</h1>
+
+            <p class="position">
+                Ph.D. Candidate in Applied Mathematics
+            </p>
+
+            <p class="affiliation">
+                Department of Mathematics<br>
+                Iowa State University
+            </p>
+        </div>
+
+    </div>
+
+    <section id="about">
+        <h2>About Me</h2>
+
+        <p>
+            Welcome to my academic website! I am a Ph.D.
+            candidate in Applied Mathematics at Iowa State
+            University, working under the supervision of
+            Dr. Rana D. Parshad.
+        </p>
+
+        <p>
+            My research lies at the intersection of nonlinear
+            dynamical systems, bifurcation theory, differential
+            equations, and mathematical biology. I am particularly
+            interested in understanding how nonlinear mechanisms
+            give rise to complex dynamical behavior in biological
+            and ecological systems.
+        </p>
+
+        <p>
+            Beyond research, I am passionate about mathematics
+            education, student mentorship, and academic service.
+        </p>
+    </section>
+
+    <section id="research">
+        <h2>Research Interests</h2>
+
+        <div class="research-grid">
+            <div class="research-card">
+                Nonlinear Dynamical Systems
+            </div>
+
+            <div class="research-card">
+                Bifurcation Theory
+            </div>
+
+            <div class="research-card">
+                Mathematical Biology
+            </div>
+
+            <div class="research-card">
+                Differential Equations
+            </div>
+
+            <div class="research-card">
+                Mathematical Ecology
+            </div>
+
+            <div class="research-card">
+                Computational Mathematics
+            </div>
+        </div>
+    </section>
+
+    <section id="publications">
+        <h2>Publications</h2>
+        <p>Publication list coming soon.</p>
+    </section>
+
+    <section id="teaching">
+        <h2>Teaching</h2>
+
+        <p>
+            I am committed to fostering mathematical understanding,
+            critical thinking, and independent problem-solving
+            through engaging and inclusive instruction.
+        </p>
+    </section>
+
+    <section id="awards">
+        <h2>Awards and Honors</h2>
+        <p>Details coming soon.</p>
+    </section>
+
+    <section id="cv">
+        <h2>Curriculum Vitae</h2>
+        <p>My academic CV will be available here shortly.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+
+        <p>
+            Department of Mathematics<br>
+            Iowa State University<br>
+            Ames, Iowa, USA
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Kanishka Goyal
+</footer>
+
+</body>
+</html>
